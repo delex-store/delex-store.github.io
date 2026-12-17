@@ -4,6 +4,9 @@ on:
   # Sincronización por API: se activa cuando Mercado Libre habilite la aplicación (ver README).
   # schedule:
   #   - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/**"]
   workflow_dispatch:
     inputs:
       code:
@@ -13,6 +16,9 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+  actions: read
 
 concurrency:
   group: vitrina-sync
@@ -27,6 +33,7 @@ jobs:
         with:
           node-version: "22"
       - name: Leer Mercado Libre y generar catálogo
+        if: github.event_name == 'workflow_dispatch'
         env:
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
@@ -43,3 +50,19 @@ jobs:
             git push
           fi
 
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v5
