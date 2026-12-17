@@ -10,7 +10,7 @@ const REDIRECT_URI = process.env.ML_REDIRECT_URI || "https://www.delex.cl/";
 const { ML_CLIENT_ID, ML_CLIENT_SECRET, TOKEN_KEY, ML_AUTH_CODE } = process.env;
 const TOKEN_FILE = "data/token.enc";
 const CACHE_FILE = "data/cache.json";
-const OUT_FILE = "site/products.json";
+const OUT_FILE = "docs/products.json";
 const DESC_MAX_AGE_DAYS = 7;
 
 for (const [k, v] of Object.entries({ ML_CLIENT_ID, ML_CLIENT_SECRET })) {

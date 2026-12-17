@@ -6,8 +6,8 @@ Catálogo para celular de los productos que Delex tiene en stock en Mercado Libr
 
 ## Cómo funciona
 
-- `site/`: la página (`index.html`), el banner, el logo y `products.json`, el catálogo que la página lee.
-- `scripts/sync.mjs`: lee las publicaciones activas con stock de la cuenta Delex (precio, precio anterior, cantidad, fotos, categoría, descripción) y reescribe `site/products.json`.
+- `docs/`: la página (`index.html`), el banner, el logo y `products.json`, el catálogo que la página lee.
+- `scripts/sync.mjs`: lee las publicaciones activas con stock de la cuenta Delex (precio, precio anterior, cantidad, fotos, categoría, descripción) y reescribe `docs/products.json`.
 - `.github/workflows/sync.yml`: corre la sincronización cada 15 minutos. Si el catálogo cambió, guarda el cambio y vuelve a publicar el sitio.
 - `data/token.enc`: el acceso a Mercado Libre, **cifrado** con la Secret Key de la aplicación. Sin ese secreto no sirve para nada.
 - `data/cache.json`: caché de categorías y descripciones, para no consultar todo en cada pasada.
